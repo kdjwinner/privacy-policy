@@ -5,102 +5,226 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReadNest 개인정보처리방침</title>
 <meta name="description" content="ReadNest(com.seohwanlab.readnest) 안드로이드 앱의 개인정보처리방침">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+  /* 서환 연구소 홈페이지와 같은 색·글꼴 (종이 · 숲색 · 잉크 · 테라코타) */
   :root {
-    --bg: #ffffff;
-    --fg: #1f2328;
-    --muted: #59636e;
-    --line: #d1d9e0;
-    --accent: #2e7d32;
-    --table-head: #f6f8fa;
+    color-scheme: light dark;
+    --bg: #f7f5f0;
+    --bg-raised: #fffdf8;
+    --bg-sunken: #eeeae1;
+    --primary: #1d352d;
+    --on-primary: #f7f5f0;
+    --text: #1a1a1a;
+    --text-muted: #555555;
+    --accent: #c85a32;
+    --tech: #2b59c3;
+    --line: #ddd6c8;
+    --dot: rgba(0, 0, 0, 0.018);
+    --shadow: 0 1px 2px rgba(29, 53, 45, 0.06), 0 8px 24px rgba(29, 53, 45, 0.08);
+    --font-heading: "Noto Serif KR", "MaruBuri", "Nanum Myeongjo", serif;
+    --font-body: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "D2Coding", ui-monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0d1117;
-      --fg: #e6edf3;
-      --muted: #9198a1;
-      --line: #3d444d;
-      --accent: #66bb6a;
-      --table-head: #151b23;
+      --bg: #15191c;
+      --bg-raised: #1c2226;
+      --bg-sunken: #111416;
+      --primary: #9cc4b2;
+      --on-primary: #15191c;
+      --text: #ece7dc;
+      --text-muted: #a8a397;
+      --accent: #e07a52;
+      --tech: #7aa2f7;
+      --line: #2c3439;
+      --dot: rgba(255, 255, 255, 0.02);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
     }
+    .logo [fill="#0F3053"] { fill: #ece7dc; }
+    .logo [fill="#20959F"] { fill: #1f7f89; }
+    .logo [stroke="#0F3053"] { stroke: #ece7dc; }
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-    line-height: 1.7;
+    background: var(--bg) radial-gradient(var(--dot) 1px, transparent 1px) 0 0 / 4px 4px;
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.75;
     word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
-  h1 { font-size: 1.6rem; margin: 0 0 4px; }
-  h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
-  .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
-  a { color: var(--accent); }
-  ul { padding-left: 1.3em; }
-  li { margin: 4px 0; }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 8px 0; }
-  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: var(--table-head); }
-  footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+
+  /* 머리: 로고 */
+  .site-header { border-bottom: 1px solid var(--line); }
+  .site-header div { max-width: 900px; margin: 0 auto; padding: 9px 20px; }
+  .logo { display: block; width: 255px; height: 70px; }
+
+  /* 본문: 한 장의 장서 카드 */
+  main {
+    position: relative;
+    max-width: 860px;
+    margin: 48px auto 72px;
+    padding: 60px 56px 40px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-raised);
+    box-shadow: var(--shadow);
+  }
+  main::before { /* 카드 구멍 */
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 34px;
+    height: 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    transform: translateX(-50%);
+  }
+  main::after { /* 책갈피 */
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: 40px;
+    width: 18px;
+    height: 44px;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  }
+  h1, h2 { font-family: var(--font-heading); font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+  h1 { margin: 0; padding-right: 32px; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 48px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.25rem;
+    color: var(--primary);
+  }
+  h2 .no { flex: none; font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; color: var(--accent); }
+  .meta {
+    margin: 12px 0 28px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--text);
+    font-family: var(--font-mono), var(--font-body);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  p { margin: 14px 0; }
+  a { color: var(--tech); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--tech); outline-offset: 3px; }
+  ul { margin: 14px 0; padding: 0; list-style: none; }
+  li { position: relative; margin: 8px 0; padding-left: 20px; }
+  li::before { content: ""; position: absolute; left: 2px; top: 0.82em; width: 8px; height: 2px; background: var(--accent); }
+
+  /* 사진 처리 안내 */
+  .notice { margin: 20px 0; padding: 18px 22px; border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; background: var(--bg-sunken); }
+
+  .table-wrap { margin: 16px 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.65; }
+  th, td { padding: 12px 16px; text-align: left; vertical-align: top; }
+  th { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+  td { width: 33.3%; border-top: 1px solid var(--line); }
+  td + td { border-left: 1px dashed var(--line); }
+  td:first-child { font-weight: 600; }
+
+  footer {
+    margin-top: 52px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+    font-family: var(--font-mono), var(--font-body);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* 휴대전화: 표의 한 줄을 카드 한 장으로 */
+  @media (max-width: 640px) {
+    .site-header div { padding: 9px 20px; }
+    .logo { width: 188px; height: auto; }
+    main { margin: 20px 12px 40px; padding: 48px 20px 28px; }
+    main::after { right: 20px; }
+    h2 { margin-top: 40px; font-size: 1.15rem; }
+    .notice { padding: 16px; }
+    .table-wrap { position: relative; border: 0; border-radius: 0; overflow: visible; }
+    table, tbody, tr, td { display: block; width: auto; }
+    .head-row { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .head-row ~ tr { margin-bottom: 12px; border: 1px solid var(--line); border-top: 2px solid var(--primary); border-radius: 0 0 6px 6px; background: var(--bg); }
+    td { padding: 10px 14px; border-top: 1px dashed var(--line); }
+    td:first-child { border-top: 0; }
+    td + td { border-left: 0; }
+    td::before { content: attr(data-label); display: block; font-size: 0.76rem; font-weight: 600; color: var(--accent); }
+  }
+  @media print {
+    body { background: none; }
+    main { margin: 0; padding: 0; border: 0; box-shadow: none; }
+    main::before, main::after { display: none; }
+  }
 </style>
 </head>
 <body>
+<header class="site-header"><div><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="199.67 249.83 977.5 268.33" role="img" aria-label="서환연구소 SEOHWAN LAB"><g fill="#99EBD0"><path d="M483.8 253C407 255.5 360 303.5 360 341V374L420 350L483.8 300Z"/><path d="M493.5 286.500L515.8 286V447.800H507C440 447.8 387 473 373.8 511.500V480C380 472 389 463 399 455.300C423 437.5 457 429.5 493.5 428.800Z"/></g><path fill="#20959F" d="M483.8 288.200C436 292 397 316 376 356L365 380V484L374 483.500C396 447 435 423 483.8 419Z"/><g fill="#0F3053"><path d="M263.8 302H287.700V316C287.7 350 308 381 340.8 395L328.5 413.200C303 402 285 384 275.5 359.500C266 384 248 402 223 413.200L210.2 395C242.5 381 263.8 350 263.8 316Z"/><path d="M203 442.500Q221 439.7 240 439.700C287 439.7 330 454 350.7 476.300V408C350.7 368 375 340.6 415 340.600V319H437.400V340.200H483.800V419Q471.5 420 460 422.300V362H420C392 362 374 379 374 405V514.600H350.300C338 481 293 463.7 240 463.700Q221 463.7 203 466.500Z"/></g><g fill="#0F3053"><path d="M596.7 294.300H614.500V311C614.5 338 627 360 645 369.500L633.3 383.500C621 376 611 364 605.8 350C600 364 591 376 577.7 385L566 371C585 359 596.7 338 596.7 311ZM655.7 286H674V408.300H655.700V338.300H632V322.700H655.700Z"/><path d="M721.3 286H740V295.700H766V309H694V295.700H721.300ZM774.7 286H792.700V323.700H808.700V338.700H792.700V380H774.700ZM709 376H727V391.700H796.300V406.300H709Z"/><path d="M721.7 345H739.700V355.300Q754 354.5 767.8 352.700L769 365.300Q731 370.5 693 371L691.2 357.200Q707 357 721.7 356.200Z"/><path fill-rule="evenodd" d="M699.7 330.800a30.5 19.2 0 1 1 61 0a30.5 19.2 0 1 1-61 0ZM716.7 331a13.5 7 0 1 0 27 0a13.5 7 0 1 0-27 0Z"/><path fill-rule="evenodd" d="M851.7 291.900C861 291.9 869.5 295.8 876 302H903V286H921.200V374H903V346H876.300C869.5 352.5 861 356.2 851.7 356.200C833 356.2 818.9 342 818.9 324.200C818.9 306 833 291.9 851.7 291.900ZM835.6 324.200C835.6 333.5 842.5 341.3 851.7 341.300S867.7 333.5 867.7 324.200S860.7 307.3 851.7 307.300S835.6 315 835.6 324.200ZM884.3 316.700Q885 324 884.3 331H903V316.700Z"/><path d="M838 366.700H856.300V391.300H924V406H838ZM951 292.700H1039.700V305Q1039.5 324 1036.5 342H1018Q1021.5 327 1021.3 307.300H951ZM938.7 346.800H1051.300V362H1004.300V408.300H985.700V362H938.700Z"/><path d="M1108 292.700H1126.700V302C1126.7 321 1145 337.5 1170.3 343.300L1161.3 357.300C1142 352 1126 341.5 1117.7 327.500C1109 341.5 1093 352 1073.3 357.300L1064.7 343.300C1090 337.5 1108 321 1108 302ZM1108 353.800H1126.700V380.700H1173.500V395.400H1062V380.700H1108Z"/></g><clipPath id="logo-clip"><path d="M560 438.2H1190V490.8H560Z"/></clipPath><g fill="none" stroke="#0F3053" stroke-width="6.6" stroke-miterlimit="20"><path d="M607.5 446.700C603.5 443.3 598 441.5 592.6 441.500C583 441.5 576.8 446 576.8 452.500C576.8 460 583.6 462.2 592.2 464.100C601.5 466.2 608.2 468.6 608.2 476C608.2 483 602 487.5 592.4 487.500C585 487.5 578.5 484.7 574.3 480.500M1131.2 464.500H1153C1162 464.5 1166.3 459.5 1166.3 453S1162 441.5 1153 441.500H1131.200V487.500H1154C1164 487.5 1168.8 483 1168.8 476S1164 464.5 1153 464.5"/><ellipse cx="701.2" cy="464.5" rx="23.2" ry="23"/><path d="M663 441.500H629V487.500H663.500M629 464.500H659.500M744 438.2V490.8M778.5 438.2V490.8M744 464.500H778.500M1023.8 438.2V487.500H1057.5"/><g clip-path="url(#logo-clip)"><path d="M797.9 435L816.8 489.200L832.9 440L849.1 489.200L868 435M872.6 495L898.5 438.700L924.4 495M882.5 473.700H914.500M1065.7 495L1091.6 438.700L1117.5 495M1075.6 473.700H1107.600M939.7 495V440.300L977.8 488V435"/></g></g></svg></div></header>
 <main>
   <h1>ReadNest 개인정보처리방침</h1>
   <p class="meta">시행일: 2026년 11월 26일 · 앱: ReadNest(Android, com.seohwanlab.readnest)</p>
 
   <p>서환연구소(이하 "개발자")는 「개인정보 보호법」 등 관련 법령을 준수하며, ReadNest 앱(이하 "앱") 이용자의 개인정보를 소중히 다룹니다. 이 방침은 앱이 어떤 정보를 어떻게 수집·이용·보관하는지 설명합니다.</p>
 
-  <h2>1. 수집하는 개인정보와 이용 목적</h2>
+  <h2><span class="no">1.</span> 수집하는 개인정보와 이용 목적</h2>
   <div class="table-wrap">
-  <table>
-    <tr><th>항목</th><th>수집 방법</th><th>이용 목적</th></tr>
-    <tr>
-      <td>구글 계정 정보(이름, 이메일 주소, 프로필 사진 URL), Firebase 사용자 식별자(UID)</td>
-      <td>구글 계정으로 로그인할 때 Google·Firebase Authentication을 통해 수집</td>
-      <td>로그인 상태 유지, 도서 검색 중계 서버 이용자 인증(부정 사용 방지)</td>
+  <table role="table">
+    <tr class="head-row" role="row"><th role="columnheader">항목</th><th role="columnheader">수집 방법</th><th role="columnheader">이용 목적</th></tr>
+    <tr role="row">
+      <td role="cell" data-label="항목">구글 계정 정보(이름, 이메일 주소, 프로필 사진 URL), Firebase 사용자 식별자(UID)</td>
+      <td role="cell" data-label="수집 방법">구글 계정으로 로그인할 때 Google·Firebase Authentication을 통해 수집</td>
+      <td role="cell" data-label="이용 목적">로그인 상태 유지, 도서 검색 중계 서버 이용자 인증(부정 사용 방지)</td>
     </tr>
-    <tr>
-      <td>도서 검색어, 바코드로 읽은 ISBN</td>
-      <td>도서 검색 시 중계 서버로 전송</td>
-      <td>도서 정보 조회(저장하지 않고 조회 즉시 전달)</td>
+    <tr role="row">
+      <td role="cell" data-label="항목">도서 검색어, 바코드로 읽은 ISBN</td>
+      <td role="cell" data-label="수집 방법">도서 검색 시 중계 서버로 전송</td>
+      <td role="cell" data-label="이용 목적">도서 정보 조회(저장하지 않고 조회 즉시 전달)</td>
     </tr>
-    <tr>
-      <td>기기 정보(제조사·모델·OS 버전), 앱 정보(패키지명·버전), 설치별 식별자, 기능 성능 정보(처리 시간·이미지 형식과 크기·오류 코드)</td>
-      <td>'머무른 문장'의 글자 인식·문서 촬영 기능을 쓸 때 Google ML Kit가 Google로 전송</td>
-      <td>ML Kit 기능의 진단 및 사용 통계(Google이 처리, 사진 자체는 해당하지 않음 — 아래 '사진 처리' 참고)</td>
+    <tr role="row">
+      <td role="cell" data-label="항목">기기 정보(제조사·모델·OS 버전), 앱 정보(패키지명·버전), 설치별 식별자, 기능 성능 정보(처리 시간·이미지 형식과 크기·오류 코드)</td>
+      <td role="cell" data-label="수집 방법">'머무른 문장'의 글자 인식·문서 촬영 기능을 쓸 때 Google ML Kit가 Google로 전송</td>
+      <td role="cell" data-label="이용 목적">ML Kit 기능의 진단 및 사용 통계(Google이 처리, 사진 자체는 해당하지 않음 — 아래 '사진 처리' 참고)</td>
     </tr>
   </table>
   </div>
   <p>앱은 위치, 연락처, 광고 식별자 등 그 밖의 개인정보를 수집하지 않으며, 광고 도구를 사용하지 않습니다. 개발자는 별도의 분석(Analytics) 도구를 쓰지 않으며, 위 표의 ML Kit 진단·사용 통계 외에 이용 기록을 수집하지 않습니다.</p>
 
-  <p><strong>사진(카메라·사진첩) 처리:</strong> '머무른 문장' 기능에서 이용자가 직접 촬영하거나 고른 책 페이지 사진은 <strong>기기 안에서 글자 인식에만 사용</strong>하며, 개발자 서버로 전송하거나 앱에 저장하지 않습니다. 촬영할 때 앱이 만든 임시 파일은 글자 인식이 끝나면 바로 삭제되고, 사진첩에서 고른 원본 사진은 변경하지 않습니다. 앱에 저장되는 것은 이용자가 고른 문장의 글자뿐이며, 이 글자는 기기에만 저장됩니다. 사진 촬영은 Google Play 서비스의 문서 스캐너 화면을 이용하므로 앱이 카메라 권한을 요청하지 않습니다.</p>
+  <p class="notice"><strong>사진(카메라·사진첩) 처리:</strong> '머무른 문장' 기능에서 이용자가 직접 촬영하거나 고른 책 페이지 사진은 <strong>기기 안에서 글자 인식에만 사용</strong>하며, 개발자 서버로 전송하거나 앱에 저장하지 않습니다. 촬영할 때 앱이 만든 임시 파일은 글자 인식이 끝나면 바로 삭제되고, 사진첩에서 고른 원본 사진은 변경하지 않습니다. 앱에 저장되는 것은 이용자가 고른 문장의 글자뿐이며, 이 글자는 기기에만 저장됩니다. 사진 촬영은 Google Play 서비스의 문서 스캐너 화면을 이용하므로 앱이 카메라 권한을 요청하지 않습니다.</p>
 
-  <h2>2. 기기에만 저장되는 정보</h2>
+  <h2><span class="no">2.</span> 기기에만 저장되는 정보</h2>
   <ul>
     <li>내 서재에 등록한 도서 정보(제목·저자·ISBN·분류 등), 독서 기록(독서 상태·시작일·종료일·읽은 쪽수, 다시 읽은 기록 포함), 감상평·별점, 머무른 문장(책 문장·쪽수·한마디)은 <strong>이용자 기기 내부 데이터베이스에만 저장</strong>되며 개발자 서버로 전송되지 않습니다.</li>
     <li>모바일 데이터 사용 동의 여부, 업데이트 안내 설정 등 앱 설정값도 기기에만 저장됩니다.</li>
     <li>Android 자동 백업이 켜져 있으면 위 데이터가 이용자 본인의 Google 계정 백업 공간(Google 드라이브)에 백업될 수 있으며, 이는 기기 설정에서 끌 수 있습니다.</li>
   </ul>
 
-  <h2>3. 개인정보의 처리 위탁 및 제3자 제공</h2>
+  <h2><span class="no">3.</span> 개인정보의 처리 위탁 및 제3자 제공</h2>
   <p>개발자는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 다만 서비스 제공을 위해 아래 서비스를 이용합니다.</p>
   <div class="table-wrap">
-  <table>
-    <tr><th>수탁자</th><th>내용</th><th>전달 정보</th></tr>
-    <tr><td>Google LLC (Firebase Authentication, Cloud Functions)</td><td>로그인 처리, 도서 검색 요청 중계(서울 리전)</td><td>계정 정보, UID, 인증 토큰, 검색어·ISBN</td></tr>
-    <tr><td>Google LLC (Google Play 서비스 코드 스캐너, Play 인앱 업데이트)</td><td>바코드 인식, 앱 업데이트 안내</td><td>카메라 영상은 기기 안에서 처리되며 앱에 저장되지 않음</td></tr>
-    <tr><td>Google LLC (Google ML Kit 글자 인식·문서 스캐너)</td><td>책 페이지 사진의 글자 인식(기기 안에서 처리), 문서 촬영 화면</td><td>사진은 전달하지 않음. ML Kit 진단·사용 통계(기기 정보·앱 정보·설치별 식별자·성능 정보)를 HTTPS로 암호화해 전송하며, Google은 이를 제3자에게 제공하지 않음(<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">ML Kit 데이터 공개</a>)</td></tr>
-    <tr><td>예스이십사(주) (YES24 API)</td><td>도서 정보 검색</td><td>검색어·ISBN(개인 식별 정보 제외)</td></tr>
-    <tr><td>국립중앙도서관, 국회도서관 (공공 API)</td><td>도서 서지·분류 정보, 사서추천도서 조회</td><td>검색어·ISBN(개인 식별 정보 제외)</td></tr>
+  <table role="table">
+    <tr class="head-row" role="row"><th role="columnheader">수탁자</th><th role="columnheader">내용</th><th role="columnheader">전달 정보</th></tr>
+    <tr role="row"><td role="cell" data-label="수탁자">Google LLC (Firebase Authentication, Cloud Functions)</td><td role="cell" data-label="내용">로그인 처리, 도서 검색 요청 중계(서울 리전)</td><td role="cell" data-label="전달 정보">계정 정보, UID, 인증 토큰, 검색어·ISBN</td></tr>
+    <tr role="row"><td role="cell" data-label="수탁자">Google LLC (Google Play 서비스 코드 스캐너, Play 인앱 업데이트)</td><td role="cell" data-label="내용">바코드 인식, 앱 업데이트 안내</td><td role="cell" data-label="전달 정보">카메라 영상은 기기 안에서 처리되며 앱에 저장되지 않음</td></tr>
+    <tr role="row"><td role="cell" data-label="수탁자">Google LLC (Google ML Kit 글자 인식·문서 스캐너)</td><td role="cell" data-label="내용">책 페이지 사진의 글자 인식(기기 안에서 처리), 문서 촬영 화면</td><td role="cell" data-label="전달 정보">사진은 전달하지 않음. ML Kit 진단·사용 통계(기기 정보·앱 정보·설치별 식별자·성능 정보)를 HTTPS로 암호화해 전송하며, Google은 이를 제3자에게 제공하지 않음(<a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">ML Kit 데이터 공개</a>)</td></tr>
+    <tr role="row"><td role="cell" data-label="수탁자">예스이십사(주) (YES24 API)</td><td role="cell" data-label="내용">도서 정보 검색</td><td role="cell" data-label="전달 정보">검색어·ISBN(개인 식별 정보 제외)</td></tr>
+    <tr role="row"><td role="cell" data-label="수탁자">국립중앙도서관, 국회도서관 (공공 API)</td><td role="cell" data-label="내용">도서 서지·분류 정보, 사서추천도서 조회</td><td role="cell" data-label="전달 정보">검색어·ISBN(개인 식별 정보 제외)</td></tr>
   </table>
   </div>
   <p>도서 검색 API에는 이용자의 계정 정보가 전달되지 않으며, 중계 서버가 개발자의 인증키만 붙여 요청을 전달합니다. 도서 표지 이미지는 해당 출처 서버에서 직접 불러옵니다. Google의 개인정보 처리는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 따릅니다.</p>
 
-  <h2>4. 보유 및 이용 기간, 파기</h2>
+  <h2><span class="no">4.</span> 보유 및 이용 기간, 파기</h2>
   <ul>
     <li>로그인 계정 정보는 회원 탈퇴(계정 삭제) 시까지 Firebase Authentication에 보관되며, 앱에서 계정을 삭제하면 즉시 삭제됩니다.</li>
     <li>검색어·ISBN은 중계 서버에 저장하지 않습니다. 서버 오류 로그에는 요청 경로와 오류 내용만 남으며 Google Cloud 기본 보관 기간(최대 30일) 후 자동 삭제됩니다.</li>
@@ -108,29 +232,29 @@
     <li>글자 인식에 쓴 사진은 저장하지 않으므로 보관 기간이 없습니다. ML Kit가 전송한 진단·사용 통계는 Google이 처리하며 Google 정책에 따라 보관됩니다.</li>
   </ul>
 
-  <h2>5. 이용자의 권리와 계정 삭제 방법</h2>
+  <h2><span class="no">5.</span> 이용자의 권리와 계정 삭제 방법</h2>
   <p>이용자는 언제든지 자신의 개인정보 열람·정정·삭제·처리정지를 요청할 수 있습니다.</p>
   <p><strong>앱에서 계정 삭제:</strong> 앱 상단 오른쪽 더보기(⋮) 메뉴 → <strong>계정 삭제</strong> → 확인 후 구글 계정을 한 번 더 선택하면 바로 삭제됩니다. 이때 Firebase에 저장된 계정 정보와 이 기기에 저장된 내 서재 기록(독서 기록·감상평·별점·머무른 문장)·앱 설정이 모두 삭제되며, 되돌릴 수 없습니다.</p>
   <p><strong>앱을 이미 삭제했거나 앱을 쓸 수 없는 경우:</strong> 아래 연락처로 로그인에 사용한 구글 계정 이메일을 적어 "계정 삭제 요청"을 보내 주세요. 확인 후 7일 이내에 계정 정보를 삭제하고 결과를 알려 드립니다.</p>
 
-  <h2>6. 아동의 개인정보</h2>
+  <h2><span class="no">6.</span> 아동의 개인정보</h2>
   <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다.</p>
 
-  <h2>7. 안전성 확보 조치</h2>
+  <h2><span class="no">7.</span> 안전성 확보 조치</h2>
   <ul>
     <li>모든 통신은 HTTPS로 암호화하며 평문 통신을 허용하지 않습니다.</li>
     <li>외부 API 인증키는 앱에 포함하지 않고 서버의 Secret Manager에만 보관합니다.</li>
     <li>중계 서버는 Firebase 인증 토큰을 검증한 요청만 처리하며, 허용된 경로만 전달합니다.</li>
   </ul>
 
-  <h2>8. 개인정보 보호책임자 및 문의</h2>
+  <h2><span class="no">8.</span> 개인정보 보호책임자 및 문의</h2>
   <ul>
     <li>개발자: 서환연구소</li>
     <li>이메일: <a href="mailto:seohwanlab@gmail.com">seohwanlab@gmail.com</a></li>
   </ul>
   <p>개인정보 침해에 대한 상담은 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118), 개인정보분쟁조정위원회(www.kopico.go.kr, 1833-6972)에도 문의할 수 있습니다.</p>
 
-  <h2>9. 방침의 변경</h2>
+  <h2><span class="no">9.</span> 방침의 변경</h2>
   <p>이 방침의 내용이 바뀌면 이 페이지를 통해 시행일과 함께 공지합니다.</p>
   <ul>
     <li>2026년 11월 26일: 앱 이름을 ReadNest로 바꾸고, '머무른 문장' 글자 인식 기능 추가에 따라 사진 처리 방식과 Google ML Kit 진단·사용 통계 전송을 추가하고, 기기에만 저장되는 정보(감상평·별점·머무른 문장)를 보완했습니다.</li>
